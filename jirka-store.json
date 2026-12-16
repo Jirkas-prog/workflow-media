@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "apps": [
+    {
+      "id": "workflow-media",
+      "name": "WorkFlow Media",
+      "category": "pc",
+      "version": "0.8.7",
+      "kind": "link",
+      "description": "Stahujte videa do fronty, organizujte knihovnu a přehrávejte soubory na jednom místě. Přenosná verze pro Windows x64.",
+      "repository": "https://github.com/Jirkas-prog/workflow-media",
+      "installUrl": "https://github.com/Jirkas-prog/workflow-media/releases/tag/v0.8.7",
+      "url": "https://github.com/Jirkas-prog/workflow-media/releases/download/v0.8.7/WorkFlow-Media-Windows-x64.exe",
+      "sha256": "4decb6d6fcfd2197c7fb6f2479cf1b66e547f7255374d9f0cb468828f0e5b696",
+      "entryPoint": "WorkFlow-Media-Windows-x64.exe",
+      "iconUrl": "https://raw.githubusercontent.com/Jirkas-prog/workflow-media/main/store/workflow-media/icon.png",
+      "screenshotUrl": "https://raw.githubusercontent.com/Jirkas-prog/workflow-media/main/store/workflow-media/preview.jpg"
+    }
+  ]
+}
