@@ -10,6 +10,23 @@ A Rust desktop downloader with built-in dark and light themes, a download queue 
 
 [Česky](README.cs.md) · [Setup Builder guide](SETUP-BUILDER.md) · [Linux build guide](BUILD-LINUX.md) · [Build and release](BUILD.md) · [Test coverage](TESTING.md) · [Licenses](THIRD-PARTY.md)
 
+[![Illustration of two active downloads and one queued video in WorkFlow Media](docs/previews/workflow-media.webp)](docs/previews/workflow-media.webp)
+
+_Illustration of the download queue with sample media and transfer speeds._
+
+<details>
+<summary>Preview the Windows Setup Builder and update helper</summary>
+
+| [Setup Builder](SETUP-BUILDER.md) | [Update helper](UPDATE.md) |
+| --- | --- |
+| [![Illustration of the final setup step with settings and installation folders](docs/previews/media-setup.webp)](docs/previews/media-setup.webp) | [![Illustration of the Windows progress dialog and the three update stages](docs/previews/media-updater.webp)](docs/previews/media-updater.webp) |
+
+_Illustrations of two separate tools. Setup Builder prepares an installer for another computer. The update helper saves the queue, verifies the release and restarts the app._
+
+</details>
+
+[Browse the full project catalog](https://github.com/Jirkas-prog/Jirkas-prog/blob/main/catalog.md)
+
 ## Features
 
 - App-owned light/dark palettes, independent of Windows/Linux system colors. Choose **Application theme** in Settings or either setup guide; old presets default to Dark.
