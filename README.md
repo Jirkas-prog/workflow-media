@@ -8,7 +8,7 @@ A Rust desktop downloader with built-in dark and light themes, a download queue 
 
 [![Download update helper](https://img.shields.io/badge/UPDATE_EXISTING_APP-SMALL_EXE-86c8db?style=for-the-badge)](https://github.com/Jirkas-prog/workflow-media/releases/latest/download/WorkFlow-Media-Update-Windows-x64.exe)
 
-[Česky](README.cs.md) · [Setup Builder guide](SETUP-BUILDER.md) · [Linux build guide](BUILD-LINUX.md) · [Build and release](BUILD.md) · [Test coverage](TESTING.md) · [Licenses](THIRD-PARTY.md)
+[Setup Builder guide](SETUP-BUILDER.md) · [Linux build guide](BUILD-LINUX.md) · [Build and release](BUILD.md) · [Test coverage](TESTING.md) · [Licenses](THIRD-PARTY.md)
 
 [![Illustration of two active downloads and one queued video in WorkFlow Media](docs/previews/workflow-media.webp)](docs/previews/workflow-media.webp)
 

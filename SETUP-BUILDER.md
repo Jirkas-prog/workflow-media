@@ -1,6 +1,6 @@
 # Windows Setup Builder
 
-[Česky](SETUP-BUILDER.cs.md) · [Download Setup Builder](https://github.com/Jirkas-prog/workflow-media/releases/latest/download/WorkFlow-Media-Setup-Builder-Windows-x64.exe)
+[Download Setup Builder](https://github.com/Jirkas-prog/workflow-media/releases/latest/download/WorkFlow-Media-Setup-Builder-Windows-x64.exe)
 
 Setup Builder is a separate portable Windows x64 EXE. It creates a single installer EXE containing the recipient's preferences. Neither person needs Rust or another runtime installed. The builder works offline; the generated installer requires Internet access to GitHub.
 

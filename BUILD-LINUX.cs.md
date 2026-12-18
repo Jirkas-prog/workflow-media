@@ -1,8 +1,10 @@
-# Kompilace pro Linux
+# Build on Linux
 
-Tento návod kompiluje hlavní aplikaci včetně průvodce nastavením. Samostatný generátor instalace vytváří Windows x64 EXE a běží pouze ve Windows. Na Ubuntu 24.04 x86-64 byly ověřeny testy a kompilace; další prostředí a architektury vyžadují vlastní ověření.
+These instructions build the main downloader, including its setup guide. The separate Setup Builder creates Windows x64 installers and runs on Windows only. Linux validation covers compilation and tests on Ubuntu 24.04 x86-64; other desktop integrations and architectures require testing on the intended system.
 
-Na Ubuntu 24.04 / Debianu připravte překladač a systémové knihovny:
+The Rust source is shared with Windows. The Linux target is x86-64 or aarch64 according to the machine/toolchain. GTK is used for the system tray, not for the application interface.
+
+On Ubuntu 24.04 / Debian, install the compiler and desktop development libraries:
 
 ```bash
 sudo apt update
@@ -10,7 +12,7 @@ sudo apt install build-essential pkg-config curl libgtk-3-dev \
   libayatana-appindicator3-dev libxdo-dev libssl-dev libdbus-1-dev ffmpeg unzip
 ```
 
-Rust nainstalujte podle [rustup.rs](https://rustup.rs/), ve verzi 1.95 nebo vyšší. Ve složce zdrojů pak spusťte:
+Install Rust using the official instructions at [rustup.rs](https://rustup.rs/). Rust 1.95+ is required. Then, inside the source directory:
 
 ```bash
 cargo test --locked
@@ -18,15 +20,17 @@ bash build-linux.sh
 ./Standalone/workflow-media
 ```
 
-Výsledkem je jediný spustitelný soubor aplikace. Linuxové systémové knihovny GTK, AppIndicator a grafický ovladač zůstávají běžnými závislostmi systému. Pro média Linux používá nástroje yt-dlp, Deno a FFmpeg dostupné v PATH.
+The build produces one application binary. System GTK, AppIndicator, OpenGL/EGL and desktop libraries remain normal Linux runtime dependencies. On minimal systems also install a Secret Service provider (for example GNOME Keyring), a file chooser portal and a tray/AppIndicator extension supported by the desktop. Credentials are saved to the unlocked keyring. The app reports failure rather than falling back to plaintext.
 
-Program uložte do zapisovatelné složky: vedle něj vzniká předvolba. Data fronty a knihovny jsou v uživatelském adresáři podle XDG. Pro zapamatování hesla FastShare musí fungovat odemčená systémová klíčenka, například GNOME Keyring. Některá prostředí vyžadují rozšíření AppIndicator pro ikonu u hodin.
+The preset is written beside the binary; put it in a writable user-owned directory. The data directory follows XDG conventions. Autostart uses `~/.config/autostart`. Downloaded media stays in the configured folder.
 
-Sledování schránky na pozadí závisí na prostředí, zejména na Waylandu. Na cílovém desktopu je potřeba ověřit dostupnost schránky a tray. Při nedostatku paměti kompilujte s `CARGO_BUILD_JOBS=2 bash build-linux.sh`.
+On Wayland, background clipboard access and file-copy clipboard formats depend on compositor permissions and available clipboard utilities. Test these features on the intended desktop. A successful build does not imply every desktop integration was tested on every distribution.
 
-## Nástroje pro média
+If build memory is limited, use `CARGO_BUILD_JOBS=2 bash build-linux.sh`. For a distribution package, build on the oldest glibc baseline you intend to support.
 
-Linux používá samostatně instalované `yt-dlp`, `deno` a `ffmpeg` z absolutních adresářů v `PATH`. Windows nástroje do Linuxu nekopírujte. Nainstalujte aktuální yt-dlp podle [oficiálního návodu](https://github.com/yt-dlp/yt-dlp#installation) (standalone Linux release nebo `pipx install "yt-dlp[default]"`) a Deno podle [oficiálního návodu](https://docs.deno.com/runtime/getting_started/installation/). FFmpeg je v balíčku výše. yt-dlp musí mít i podporu EJS pro YouTube; oficiální samostatný soubor ji obsahuje. Ověřte:
+## Media tools
+
+Linux uses separately installed `yt-dlp`, `deno` and `ffmpeg` from absolute directories on `PATH`; Windows tools are not used. Install a current yt-dlp using its [official instructions](https://github.com/yt-dlp/yt-dlp#installation) (a standalone Linux release or `pipx install "yt-dlp[default]"`) and Deno using its [official instructions](https://docs.deno.com/runtime/getting_started/installation/). FFmpeg is included in the package command above. yt-dlp needs EJS support for YouTube; the official standalone executable includes it. Verify:
 
 ```bash
 yt-dlp --version
@@ -34,4 +38,4 @@ deno --version
 ffmpeg -version
 ```
 
-Cesty přidané do shellového profilu nemusí být dostupné při spuštění z nabídky desktopu či autostartu. Zajistěte stejné PATH i pro grafickou relaci. Cookies z prohlížeče mohou vyžadovat odemčenou systémovou klíčenku. Sestavení bez těchto nástrojů funguje, ale stahování médií oznámí chybějící závislost.
+Directories added only to a shell profile may be absent when launching from a desktop menu or autostart. Make the same PATH available to the graphical session. Browser cookies may require an unlocked keyring. Source compilation works without these tools, but media operations report the missing dependency.

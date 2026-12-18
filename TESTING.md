@@ -1,6 +1,6 @@
 # Validation and test coverage
 
-The 0.8.7 layout regression test first reproduced the reported failure: the selected value `Čeština` rendered as seven rows. It now checks the actual Settings page and both setup guides in EN/CZ, Dark/Light, at 320/480/720/960/1100/1600-point viewport widths. All three general option values must render fully on one line, remain inside the viewport and have their captions above the controls. This covers the selected values that the earlier caption-only layout assertion missed.
+The 0.8.7 layout regression test first reproduced the reported failure: the seven-letter label for Czech wrapped onto seven lines. It now checks the actual Settings page and both setup guides in EN/CZ, Dark/Light, at 320/480/720/960/1100/1600-point viewport widths. All three general option values must render fully on one line, remain inside the viewport and have their captions above the controls. This covers the selected values that the earlier caption-only layout assertion missed.
 
 The final Windows 0.8.7 executables were also opened with isolated synthetic settings: the actual Settings page shows complete Czech values, and Setup Builder was visually checked in Dark/Light, including switching to English. The Windows suite passes 52 ordinary application tests and 11 update-helper tests. Generated recipient installers remain 3,997,262 bytes for the test profile, and signed release/package checks pass.
 

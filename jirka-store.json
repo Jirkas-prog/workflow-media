@@ -4,10 +4,12 @@
     {
       "id": "workflow-media",
       "name": "WorkFlow Media",
+      "nameEn": "WorkFlow Media",
       "category": "pc",
       "version": "0.8.7",
       "kind": "link",
       "description": "Stahujte videa do fronty, organizujte knihovnu a přehrávejte soubory na jednom místě. Přenosná verze pro Windows x64.",
+      "descriptionEn": "Queue video downloads, organize your library and play saved files in a portable app for 64-bit Windows.",
       "repository": "https://github.com/Jirkas-prog/workflow-media",
       "installUrl": "https://github.com/Jirkas-prog/workflow-media/releases/tag/v0.8.7",
       "url": "https://github.com/Jirkas-prog/workflow-media/releases/download/v0.8.7/WorkFlow-Media-Windows-x64.exe",
